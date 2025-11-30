@@ -1,0 +1,42 @@
+nimhunter/
+├── services/                          # هر سرویس به صورت مستقل و ماژولار پیاده‌سازی می‌شود
+│   ├── collector/                    # جمع‌آوری داده
+│   │   ├── crtsh_service.nim         # جمع‌آوری داده از Certificate Transparency
+│   │   ├── shodan_service.nim        # API شادون
+│   │   ├── virustotal_service.nim   # داده‌های VirusTotal
+│   │   ├── censys_service.nim        # داده‌های Censys.io
+│   │   ├── passive_service.nim       # Passive Data Gathering
+│   │   ├── crawler_service.nim       # خزنده وب اختصاصی 
+│   │   ├── logger.nim                # لاگر اختصاصی این بخش
+│   │   └── main.nim                  # منیجر برای هماهنگی سرویس‌های collector
+│   ├── resolver/                     # حل نام دامنه و DNS
+│   │   ├── asyncdns_service.nim      # DNS resolver async
+│   │   ├── massdns_wrapper.nim       # wrapper بهینه MassDNS
+│   │   ├── dnsgen_service.nim        # تولید دامنه‌های جهشی هوشمند
+│   │   ├── logger.nim                # لاگر resolver
+│   │   └── main.nim                  # منیجر resolver
+│   ├── analyzer/                     # تحلیل داده‌ها و امتیازدهی
+│   │   ├── scorer_service.nim        # الگوریتم امتیازدهی ML-based
+│   │   ├── clustering_service.nim    # خوشه‌بندی و حذف موارد زائد
+│   │   ├── fingerprint_service.nim   # تحلیل fingerprint سرویس‌ها
+│   │   ├── filter_service.nim        # فیلتر داده‌ها بر اساس معیارهای مختلف
+│   │   ├── logger.nim                # لاگر analyzer
+│   │   └── main.nim                  # منیجر analyzer
+│   ├── output/                       # مدیریت خروجی و گزارشات
+│   │   ├── report_service.nim        # ساخت گزارش HTML / PDF / CSV
+│   │   ├── cli_service.nim           # رابط خط فرمان قوی
+│   │   ├── api_service.nim           # API برای تعامل با کاربران و سرویس‌ها
+│   │   ├── database_service.nim      # ذخیره‌سازی داده‌ها با SQLite یا دیتابیس دیگر
+│   │   ├── logger.nim                # لاگر output
+│   │   └── main.nim                  # منیجر output
+├── orchestrator/                     # منیجر اصلی و هماهنگ کننده کل پروژه
+│   └── main_controller.nim           # کنترل چرخه اسکن و هماهنگی بخش‌ها
+├── config/                          # فایل پیکربندی
+│   └── config.yaml                  # تنظیمات متنوع (API keys، proxy، منابع فعال و ...)
+└── utils/                           # ماژول‌ها و ابزارهای مشترک بین بخش‌ها
+    ├── logger_base.nim              # لاگر پایه و قابل اشتراک برای همه بخش‌ها
+    ├── proxy_manager.nim            # مدیریت پراکسی‌ها، چرخش IP و User-Agentها
+    ├── async_utils.nim              # توابع کاربردی برای کدهای async و موازی
+    └── json_helpers.nim             # توابع پردازش JSON و پیکربندی
+
+

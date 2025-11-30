@@ -1,0 +1,15 @@
+# config.yaml
+# تنظیمات عمومی پروژه nimhunter
+api_keys:
+  shodan: ""
+  virustotal: ""
+  censys_uid: ""
+  censys_secret: ""
+
+proxies: []
+
+services:
+  collector: true
+  resolver: true
+  analyzer: true
+  output: true
